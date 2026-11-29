@@ -1,0 +1,22 @@
+services:
+    adguardhome:
+        container_name: adguardhome
+        image: adguard/adguardhome:latest
+        restart: unless-stopped
+        ports:
+            # DNS
+            - 53:53/tcp
+            - 53:53/udp
+            # Initial setup wizard
+            - 3000:3000/tcp
+            # Admin web interface
+            - 8081:80/tcp
+        volumes:
+            - ${ADGUARD_WORK_PATH}:/opt/adguardhome/work
+            - ${ADGUARD_CONF_PATH}:/opt/adguardhome/conf
+        networks:
+            - newt_network
+
+networks:
+    newt_network:
+        external: true
